@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.sonatype.test</groupId>
+  <artifactId>agp-test-guide-2403</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>AGP Test - Child Module Property Version Routing (GUIDE-2403)</name>
+  <description>
+    Test repo for GUIDE-2403: verifies that AGP correctly routes dependency
+    updates when child modules use direct ${property} version references and
+    the property is defined in the parent POM.
+  </description>
+
+  <modules>
+    <module>ai-module</module>
+    <module>observability-module</module>
+    <module>web-module</module>
+  </modules>
+
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <!-- TARGET: These properties are referenced via ${...} in child modules.
+         AGP must detect this and route updates HERE, not to the child POM. -->
+    <spring-ai.version>1.0.0-M5</spring-ai.version>
+    <otel.version>1.36.0</otel.version>
+    <commons-lang3.version>3.12.0</commons-lang3.version>
+
+    <!-- REGRESSION: BOM-managed property - already works, must not break -->
+    <spring-boot.version>3.2.0</spring-boot.version>
+
+    <!-- REGRESSION: Jackson property used across modules - already works -->
+    <jackson.version>2.16.0</jackson.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- BOM import for regression testing - AGP already handles this -->
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <repositories>
+    <repository>
+      <id>spring-milestones</id>
+      <name>Spring Milestones</name>
+      <url>https://repo.spring.io/milestone</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+
+</project>

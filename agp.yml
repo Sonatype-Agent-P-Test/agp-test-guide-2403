@@ -1,0 +1,16 @@
+version: "1"
+
+projects:
+  # GUIDE-2403 primary targets: direct ${property} version refs in child modules
+  ai-module:
+    path: ai-module
+    ecosystem: maven
+
+  observability-module:
+    path: observability-module
+    ecosystem: maven
+
+  # Regression: BOM-managed starters + cross-module property dedup
+  web-module:
+    path: web-module
+    ecosystem: maven

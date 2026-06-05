@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.sonatype.test</groupId>
+    <artifactId>agp-test-guide-2403</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>ai-module</artifactId>
+  <name>AI Module — Direct ${property} refs (GUIDE-2403 primary target)</name>
+
+  <dependencies>
+    <!--
+      PRIMARY TEST: spring-ai deps with ${spring-ai.version} from parent.
+      GroupId org.springframework.ai is NOT covered by any BOM heuristic.
+      AGP must detect the ${spring-ai.version} reference, resolve it to
+      the parent POM, and use versions:set-property there.
+    -->
+    <dependency>
+      <groupId>org.springframework.ai</groupId>
+      <artifactId>spring-ai-openai</artifactId>
+      <version>${spring-ai.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.ai</groupId>
+      <artifactId>spring-ai-core</artifactId>
+      <version>${spring-ai.version}</version>
+    </dependency>
+
+    <!--
+      SECONDARY TEST: commons-lang3 with ${commons-lang3.version} from parent.
+      This is on Maven Central (no special repo) but uses a direct property
+      ref not covered by BOM heuristics.
+    -->
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+      <version>${commons-lang3.version}</version>
+    </dependency>
+  </dependencies>
+
+</project>
