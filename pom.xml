@@ -31,7 +31,7 @@
          AGP must detect this and route updates HERE, not to the child POM. -->
     <spring-ai.version>1.0.0-M5</spring-ai.version>
     <otel.version>1.36.0</otel.version>
-    <commons-lang3.version>3.12.0</commons-lang3.version>
+    <commons-lang3.version>3.20.0</commons-lang3.version>
 
     <!-- REGRESSION: BOM-managed property - already works, must not break -->
     <spring-boot.version>3.2.0</spring-boot.version>
